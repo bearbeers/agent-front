@@ -140,40 +140,6 @@ const workOrders = ref<WorkOrder[]>([])
 const loading = ref(true)
 const error = ref<string | null>(null)
 
-// 模拟数据（用于演示）
-const getMockData = (): WorkOrder[] => {
-  return [
-    {
-      id: '1',
-      work_order_number: 'WO-2025-001',
-      urgencyLevel: 'urgent',
-      category: '紧急类',
-      type: '公交投诉类',
-      ticketCategory: '候车时间长',
-      date: '2025-12-12',
-      time: '10:31',
-      responsibleUnit: '发展公交',
-      summary: '10月15日上午7点5分女士致电反映,在船山区滨江中路通泉街口站台等待18路B线路的公交车,公交车迟迟未到站,平时公交车6点50分左右到达站点。诉求:希望处理公交车迟迟未到站的问题。',
-      priority: 99,
-      efficiencyScore: 98
-    },
-    {
-      id: '2',
-      work_order_number: 'WO-2025-002',
-      urgencyLevel: 'urgent',
-      category: '紧急类',
-      type: '公交投诉类',
-      ticketCategory: '候车时间长',
-      date: '2025-12-12',
-      time: '10:31',
-      responsibleUnit: '发展公交',
-      summary: '10月15日上午7点5分女士致电反映,在船山区滨江中路通泉街口站台等待18路B线路的公交车,公交车迟迟未到站,平时公交车6点50分左右到达站点。诉求:希望处理公交车迟迟未到站的问题。内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
-      priority: 99,
-      efficiencyScore: 98
-    }
-  ]
-}
-
 // 过滤工单（根据搜索关键词）
 const filteredWorkOrders = computed(() => {
   if (!searchKeyword.value.trim()) return workOrders.value

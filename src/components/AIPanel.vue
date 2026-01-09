@@ -1,6 +1,6 @@
 <template>
-  <div class="w-[750px] bg-white border-l border-gray-200 flex flex-col h-full overflow-y-auto">
-    <div class="p-6 border-b border-gray-200 flex-shrink-0">
+  <div class="w-[500px] bg-white border-l border-gray-100 flex flex-col h-full overflow-y-auto">
+    <div class="p-5 border-b border-gray-100 flex-shrink-0">
       <h2 class="text-lg font-semibold text-gray-800">AI智能工单</h2>
     </div>
 
@@ -207,26 +207,35 @@
     <div v-else class="flex-1 flex flex-col items-center justify-center p-8">
       <!-- AI助手图标 -->
       <div class="mb-8">
-        <div class="ai-logo-container w-28 h-28 rounded-full flex items-center justify-center relative overflow-hidden">
-          <div class="absolute inset-0 bg-gradient-to-br from-blue-500 via-blue-400 to-green-400 rounded-full"></div>
-          <div class="relative z-10">
-            <span class="text-white text-5xl font-bold">K</span>
+        <div class="ai-logo-container w-32 h-32 rounded-full flex items-center justify-center relative">
+          <!-- 外圈光晕 -->
+          <div class="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-100 via-blue-100 to-green-100 animate-pulse-slow"></div>
+          <!-- 渐变圆环 -->
+          <div class="absolute inset-2 rounded-full bg-gradient-to-br from-cyan-400 via-blue-400 to-green-400 p-[3px]">
+            <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
+              <!-- 播放/暂停图标 -->
+              <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-400 to-green-400 flex items-center justify-center">
+                <svg class="w-8 h-8 text-white ml-1" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5V19L19 12L8 5Z"/>
+                </svg>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- 问候语 -->
-      <h3 class="text-xl font-semibold text-gray-800 mb-4">
-        你好,我是工单助手
+      <h3 class="text-xl font-semibold text-gray-800 mb-3">
+        你好，我是工单助手
       </h3>
 
       <!-- 描述文字 -->
-      <p class="text-sm text-gray-600 text-center leading-relaxed mb-10 max-w-xs">
-        我可以将原始诉求,智能生成标准化工单,并完成工单分派。
+      <p class="text-sm text-gray-500 text-center leading-relaxed mb-10 max-w-sm">
+        我可以将原始诉求，智能生成标准化工单，并完成工单分派。
       </p>
 
       <!-- 错误提示 -->
-      <div v-if="error" class="w-full mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+      <div v-if="error" class="w-full max-w-sm mb-4 p-3 bg-red-50 border border-red-200 rounded-xl">
         <p class="text-sm text-red-600">{{ error }}</p>
       </div>
 
@@ -234,13 +243,13 @@
       <button
         @click="handleGenerateWorkOrder"
         :disabled="generating || !userContent.trim()"
-        class="w-full max-w-xs py-4 bg-gradient-to-r from-blue-500 via-blue-400 to-green-500 text-white font-semibold text-base rounded-lg shadow-lg hover:shadow-xl hover:from-blue-600 hover:to-green-600 transform hover:scale-[1.02] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+        class="w-full max-w-sm py-4 bg-gradient-to-r from-cyan-400 via-blue-400 to-green-400 text-white font-semibold text-base rounded-full shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
       >
         {{ generating ? '正在生成工单...' : '智能生成工单' }}
       </button>
       
       <!-- 内容提示 -->
-      <p v-if="!userContent.trim()" class="mt-4 text-xs text-gray-500 text-center">
+      <p v-if="!userContent.trim()" class="mt-4 text-xs text-gray-400 text-center">
         请在左侧输入诉求内容
       </p>
     </div>

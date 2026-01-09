@@ -257,9 +257,9 @@
                         <template v-else-if="Array.isArray(solutionData.personnel)">
                           <div v-for="(item, index) in solutionData.personnel" :key="index" class="mb-3 last:mb-0 pb-3 last:pb-0 border-b last:border-b-0 border-gray-200">
                             <div v-if="typeof item === 'object' && item !== null" class="font-semibold text-gray-900 mb-1">
-                              {{ index + 1 }}. {{ item.办件部门 || item.department || item.部门 || '未知部门' }} - {{ item.人员类型 || item.personnel_type || item.type || '未知类型' }}
+                              {{ Number(index) + 1 }}. {{ item.办件部门 || item.department || item.部门 || '未知部门' }} - {{ item.人员类型 || item.personnel_type || item.type || '未知类型' }}
                             </div>
-                            <div v-else class="mb-1">{{ index + 1 }}. {{ String(item) }}</div>
+                            <div v-else class="mb-1">{{ Number(index) + 1 }}. {{ String(item) }}</div>
                           </div>
                         </template>
                         <template v-else-if="typeof solutionData.personnel === 'object' && solutionData.personnel !== null">
@@ -281,9 +281,9 @@
                       <div class="text-sm text-gray-800">
                         <div v-for="(resource, index) in solutionData.resources" :key="index" class="mb-3 last:mb-0 pb-3 last:pb-0 border-b last:border-b-0 border-gray-200">
                           <div v-if="typeof resource === 'object' && resource !== null" class="font-semibold text-gray-900 mb-1">
-                            {{ index + 1 }}. {{ resource.设备类型 || resource.device_type || resource.type || '未知设备' }}
+                            {{ Number(index) + 1 }}. {{ resource.设备类型 || resource.device_type || resource.type || '未知设备' }}
                           </div>
-                          <div v-else class="mb-1">{{ index + 1 }}. {{ String(resource) }}</div>
+                          <div v-else class="mb-1">{{ Number(index) + 1 }}. {{ String(resource) }}</div>
                         </div>
                       </div>
                     </div>
@@ -295,8 +295,8 @@
                     <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
                       <div class="text-sm text-gray-800 leading-relaxed whitespace-pre-wrap">
                         <template v-if="Array.isArray(solutionData.quality_requirements)">
-                          <div v-for="(req, index) in solutionData.quality_requirements" :key="index" class="mb-2 last:mb-0">
-                            {{ index + 1 }}. {{ typeof req === 'object' && req !== null ? JSON.stringify(req, null, 2) : String(req) }}
+                          <div v-for="(req, idx) in solutionData.quality_requirements" :key="idx" class="mb-2 last:mb-0">
+                            {{ Number(idx) + 1 }}. {{ typeof req === 'object' && req !== null ? JSON.stringify(req, null, 2) : String(req) }}
                           </div>
                         </template>
                         <template v-else-if="typeof solutionData.quality_requirements === 'object' && solutionData.quality_requirements !== null">
@@ -341,7 +341,7 @@
                     </thead>
                     <tbody>
                       <tr v-for="(item, index) in solutionData.process" :key="index" class="hover:bg-gray-50">
-                        <td class="border border-gray-300 px-3 py-2 text-gray-700 text-center">{{ item.sequence || index + 1 }}</td>
+                        <td class="border border-gray-300 px-3 py-2 text-gray-700 text-center">{{ item.sequence || Number(index) + 1 }}</td>
                         <td class="border border-gray-300 px-3 py-2 text-gray-700">{{ item.time_period || '' }}</td>
                         <td class="border border-gray-300 px-3 py-2 text-gray-700 text-center">{{ item.duration || '' }}</td>
                         <td class="border border-gray-300 px-3 py-2 text-gray-700">{{ item.unit || workOrder.responsibleUnit || '待分配' }}</td>
@@ -373,7 +373,7 @@
               立即通知办件单位
             </button>
             <button
-              @click="() => alert('效能评分功能待实现')"
+              @click="handleEfficiencyScore"
               class="flex-1 px-4 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium text-sm"
             >
               效能评分
@@ -869,6 +869,11 @@ onUnmounted(() => {
     markerRef.value = null
   }
 })
+
+// 效能评分功能
+const handleEfficiencyScore = () => {
+  console.log('效能评分功能待实现')
+}
 
 const handleGenerateSolution = async () => {
   try {
